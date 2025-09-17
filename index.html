@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Professional Resume Builder</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+   <link rel ="stylesheet" href ="style.css">
+         
+</head>
+<body>
+    <header>
+        <h1>Professional Resume Builder</h1>
+        <p>Create ATS-Friendly resume in minutes</p>
+    </header>
+
+    <div class="container">
+        <div class="form-section">
+            <h2>Build Your Resume</h2>
+            
+            <button class="section-toggle">Personal Information <i class="fas fa-chevron-down"></i></button>
+            <div class="section-content active">
+                <div class="form-group">
+                    <label for="fullName">Full Name</label>
+                    <input type="text" id="fullName" placeholder="Deepika Jagtap">
+                </div>
+                <div class="form-group">
+                    <label for="jobTitle">Job Title</label>
+                    <input type="text" id="jobTitle" placeholder="Front end Developer">
+                </div>
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" placeholder="deepika@gmail.com">
+                </div>
+                <div class="form-group">
+                    <label for="phone">Phone</label>
+                    <input type="tel" id="phone" placeholder="88888888888">
+                </div>
+                <div class="form-group">
+                    <label for="location">Location</label>
+                    <input type="text" id="location" placeholder="Indore, MP">
+                </div>
+                <div class="form-group">
+                    <label for="summary">Professional Summary</label>
+                    <textarea id="summary" placeholder="Experienced professional with..."></textarea>
+                </div>
+            </div>
+            
+            <button class="section-toggle">Work Experience <i class="fas fa-chevron-down"></i></button>
+            <div class="section-content">
+                <div id="experience-container">
+                    <div class="experience-form">
+                        <div class="form-group">
+                            <label for="jobTitle1">Job Title</label>
+                            <input type="text" id="jobTitle1" placeholder="Front End Developer">
+                        </div>
+                        <div class="form-group">
+                            <label for="company1">Company</label>
+                            <input type="text" id="company1" placeholder="New tech Solutions">
+                        </div>
+                        <div class="form-group">
+                            <label for="jobDate1">Date</label>
+                            <input type="text" id="jobDate1" placeholder="Jan 2020 - Present">
+                        </div>
+                        <div class="form-group">
+                            <label for="jobLocation1">Location</label>
+                            <input type="text" id="jobLocation1" placeholder="Remote">
+                        </div>
+                        <div class="form-group">
+                            <label for="jobDescription1">Description</label>
+                            <textarea id="jobDescription1" placeholder="Responsibilities and achievements..."></textarea>
+                        </div>
+                    </div>
+                </div>
+                <button class="add-btn" id="add-experience"><i class="fas fa-plus"></i> Add Another Experience</button>
+            </div>
+            
+            <button class="section-toggle">Education <i class="fas fa-chevron-down"></i></button>
+            <div class="section-content">
+                <div id="education-container">
+                    <div class="education-form">
+                        <div class="form-group">
+                            <label for="degree1">Degree</label>
+                            <input type="text" id="degree1" placeholder="Bachelor of Science in Computer Science">
+                        </div>
+                        <div class="form-group">
+                            <label for="school1">School</label>
+                            <input type="text" id="school1" placeholder="University of Technology">
+                        </div>
+                        <div class="form-group">
+                            <label for="educationDate1">Date</label>
+                            <input type="text" id="educationDate1" placeholder="2014 - 2018">
+                        </div>
+                        <div class="form-group">
+                            <label for="educationLocation1">Location</label>
+                            <input type="text" id="educationLocation1" placeholder="Indore, MP">
+                        </div>
+                    </div>
+                </div>
+                <button class="add-btn" id="add-education"><i class="fas fa-plus"></i> Add Another Education</button>
+            </div>
+            
+            <button class="section-toggle">Skills <i class="fas fa-chevron-down"></i></button>
+            <div class="section-content">
+                <div class="form-group">
+                    <label for="skills">Skills (comma separated)</label>
+                    <textarea id="skills" placeholder="JavaScript, React, Node.js, Python"></textarea>
+                </div>
+            </div>
+        </div>
+        
+        <div class="preview-section">
+            <h2>Resume Preview</h2>
+            <div class="resume-preview" id="resume-preview">
+                <div class="resume-header">
+                    <h2 id="preview-name">Deepika Jagtap</h2>
+                    <p id="preview-title">Front end developer</p>
+                </div>
+                
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <i class="fas fa-envelope"></i>
+                        <span id="preview-email">deepika@gmail.com</span>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-phone"></i>
+                        <span id="preview-phone">8888888888</span>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span id="preview-location">Indore, MP</span>
+                    </div>
+                </div>
+                
+                <div class="resume-section">
+                    <h3>Professional Summary</h3>
+                    <p id="preview-summary">Experienced software engineer with 5+ years of expertise in developing scalable web applications using modern JavaScript frameworks. Strong problem-solving skills and a passion for clean, efficient code.</p>
+                </div>
+                
+                <div class="resume-section">
+                    <h3>Work Experience</h3>
+                    <div id="preview-experience">
+                        <div class="experience-item">
+                            <h4>Front End  Developer</h4>
+                            <div class="date-location">New tech Solutions | Jan 2020 - Present | Remote</div>
+                            <p>Lead development of customer portal application serving over 50,000 users. Implemented new features using React and Node.js that improved user engagement by 35%.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="resume-section">
+                    <h3>Education</h3>
+                    <div id="preview-education">
+                        <div class="education-item">
+                            <h4>Bachelor of Science in Computer Science</h4>
+                            <div class="date-location">University of Technology | 2014 - 2018 | Indore,CA</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="resume-section">
+                    <h3>Skills</h3>
+                    <div class="skills-list" id="preview-skills">
+                        <div class="skill">JavaScript</div>
+                        <div class="skill">React</div>
+                        <div class="skill">Node.js</div>
+                        <div class="skill">Python</div>
+                        <div class="skill">SQL</div>
+                    </div>
+                </div>
+            </div>
+            
+            <button class="btn btn-export" id="export-pdf"><i class="fas fa-download"></i> Export as PDF</button>
+        </div>
+    </div>
+
+    <script src="javascript.js"></script>
+</body>
+</html>
